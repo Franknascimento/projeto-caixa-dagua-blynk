@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "author": "Caixa d'Agua ESP32",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-v1", "id": "esp32", "top": 54.88, "left": 33.6, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton-6x6",
+      "id": "btn1",
+      "top": 260,
+      "left": -150,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-pushbutton-6x6",
+      "id": "btn2",
+      "top": 260,
+      "left": 200,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res1",
+      "top": 22.6,
+      "left": -154.45,
+      "rotate": 270,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "res2",
+      "top": 14.4,
+      "left": 181.85,
+      "rotate": 270,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_red",
+      "top": -97.2,
+      "left": -156.6,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": -100,
+      "left": 195,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn3",
+      "top": 131,
+      "left": 172.8,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn4",
+      "top": 121.4,
+      "left": -124.8,
+      "attrs": { "color": "green", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "esp32:D25", "btn1:1.l", "green", [] ],
+    [ "btn1:2.r", "esp32:GND.1", "black", [] ],
+    [ "esp32:D26", "btn2:1.l", "green", [] ],
+    [ "btn2:2.r", "esp32:GND.2", "black", [] ],
+    [ "res1:2", "led_red:A", "red", [] ],
+    [ "res2:2", "led_green:A", "green", [] ],
+    [ "led_green:C", "esp32:GND.2", "black", [] ],
+    [ "res1:1", "btn4:1.l", "green", [ "h0" ] ],
+    [ "btn3:1.r", "res2:1", "green", [ "v-96", "h0.2" ] ],
+    [ "esp32:D27", "btn4:2.l", "green", [ "h-57.6", "v57.6", "h-96" ] ],
+    [ "btn3:2.r", "esp32:D14", "green", [ "h9.8", "v182.6", "h-249.6", "v-172.8" ] ],
+    [ "led_red:C", "esp32:GND.1", "green", [ "v74.4", "h-2.4", "v-38.4", "h307.2", "v220.8" ] ]
+  ],
+  "dependencies": {}
+}
